@@ -1,22 +1,21 @@
 # labyrinth_game/main.py
-"""
-Точка входа и основной управляющий цикл (процедурная версия).
-"""
-from labyrinth_game.utils import (
-    describe_current_room,
-    show_help,
-    solve_puzzle,
-    attempt_open_treasure,
-)
+
+"""Точка входа и основной управляющий цикл (процедурная версия)."""
+
+from labyrinth_game.constants import COMMANDS
 from labyrinth_game.player_actions import (
     get_input,
-    show_inventory,
     move_player,
+    show_inventory,
     take_item,
     use_item,
 )
-from labyrinth_game.constants import COMMANDS
-
+from labyrinth_game.utils import (
+    attempt_open_treasure,
+    describe_current_room,
+    show_help,
+    solve_puzzle,
+)
 
 
 def process_command(game_state: dict, command_line: str) -> None:
