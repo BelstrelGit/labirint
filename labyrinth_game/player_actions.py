@@ -1,7 +1,7 @@
 # labyrinth_game/player_actions.py
 """
 Действия игрока: ввод, перемещение, подбор предметов, инвентарь, использование предметов.
-"""
+"""  # noqa: E501
 from labyrinth_game.constants import ROOMS
 
 
@@ -116,7 +116,7 @@ def use_item(game_state: dict, item_name: str | None) -> None:
         case 'bronze_box':
             if 'rusty_key' not in inv:
                 inv.append('rusty_key')
-                print("Вы открыли бронзовую шкатулку и нашли внутри ржавый ключ (rusty_key).")
+                print("Вы открыли бронзовую шкатулку и нашли внутри ржавый ключ (rusty_key).")  # noqa: E501
             else:
                 print("Шкатулка пуста.")
         case _:
