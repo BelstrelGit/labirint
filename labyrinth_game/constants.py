@@ -1,4 +1,8 @@
 # labyrinth_game/constants.py
+
+# Вероятность случайного события: 1 из N
+EVENT_PROBABILITY = 10
+
 ROOMS = {
     'entrance': {
         'description': 'Вы в темном входе лабиринта. Стены покрыты мхом. На полу лежит старый факел.', # noqa: E501
