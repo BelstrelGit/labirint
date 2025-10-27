@@ -4,7 +4,7 @@
 """
 import math
 
-from labyrinth_game.constants import ROOMS
+from labyrinth_game.constants import EVENT_PROBABILITY, ROOMS
 from labyrinth_game.player_actions import get_input
 
 
@@ -204,7 +204,7 @@ def trigger_trap(game_state: dict) -> None:
     # Инвентарь пуст — бросаем "кубик" на урон (0..9), порог 3
     # (улучшение - можно задавать уровень порога как сложность игры в константах!)
     # небольшой сдвиг seed, чтобы не совпадать с выбором предмета
-    roll = pseudo_random(steps + 42, 10)
+    roll = pseudo_random(steps + 42, EVENT_PROBABILITY)
     if roll < 3:
         print("Удар пришёлся слишком больно... Вы теряете сознание. Поражение.")
         game_state['game_over'] = True
@@ -228,7 +228,7 @@ def random_event(game_state: dict) -> None:
     room = ROOMS.get(current_room, {})
 
     # Определяем, произойдёт ли событие вообще
-    event_chance = pseudo_random(steps, 10)  # 0–9
+    event_chance = pseudo_random(steps, EVENT_PROBABILITY)
     if event_chance != 0:
         return  # ничего не произошло
 
